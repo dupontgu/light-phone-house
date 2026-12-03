@@ -23,7 +23,7 @@ Thanks for wanting to help with House. Bug reports, testing on real setups and c
 ## Things to keep in mind
 
 - Only change `tool/` and our own docs. The rest is Light's SDK.
-- Light builds tools with an older SDK than the one in this repo, so newer SDK features can break their build. See [DEVELOPING.md](../DEVELOPING.md#lights-rules).
+- Use `editText()` for text entry, so House gets Light's system keyboard. See [DEVELOPING.md](../DEVELOPING.md#lights-rules).
 - Nothing risky on a single tap. That's why locks and alarms aren't in House.
 - The access token stays on the phone and only goes to the person's own Home Assistant. No analytics.
 
