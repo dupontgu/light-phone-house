@@ -19,6 +19,8 @@ Locks and alarms are left out on purpose, since a mistaken tap shouldn't unlock 
 
 ## Setting it up
 
+Both are typed with Light's keyboard. On phones with Light's new system keyboard, House uses that.
+
 **Address:** something like `homeassistant.local`, `192.168.1.20` or `https://abc123.ui.nabu.casa`. If you leave off `http://`, House assumes `http://...:8123`.
 
 **Token:** in Home Assistant, go to your profile → Security → Long-lived access tokens → Create token. It's long, so the easiest way onto the phone is a QR code. The code can hold just the token, or the address and token separated by a space. Make it on your own computer, not a website. With `qrencode` (`brew install qrencode`):
@@ -38,7 +40,7 @@ Plain `http://` works because House uses Light's `cleartext-http` option. Self-s
 | `HomeScreen.kt` | Main screen and tapping shortcuts |
 | `PickerScreen.kt` | EDIT |
 | `SettingsScreen.kt` | Settings and About |
-| `InputScreens.kt` | Text entry and QR scanning |
+| `InputScreens.kt` | QR scanning |
 | `HomeAssistantApi.kt` | Talking to Home Assistant |
 | `Models.kt` | What each tap does, parsing, addresses, QR codes |
 | `HouseStore.kt` | Saving settings on the phone |

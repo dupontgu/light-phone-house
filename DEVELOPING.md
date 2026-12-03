@@ -60,11 +60,13 @@ Light's build server only takes `tool/build.gradle.kts`, `tool/lighttool.toml` a
 - Libraries have to be on Light's allow-list (`plugin/src/main/resources/com/thelightphone/plugin/allowed-dependencies.txt`).
 - In `lighttool.toml`, the `id` can never change once submitted, and `serverPackage` must be `com.lightos` when committed.
 
-Light's build server also uses its own, older SDK version (v0.2.0 as of October 2026). Something that builds fine here can fail there if it uses a newer SDK feature. To check:
+- For text entry, use `editText()` rather than building your own keyboard screen. It opens Light's system keyboard when the phone has it. Light asked for this in December 2026 ([#10](https://github.com/zachgrosser/light-phone-house/issues/10)).
+
+Light's build server has used an older SDK than this repo before (v0.2.0 in October 2026), so a newer SDK feature could break their build. In December 2026 they asked everyone to build on 0.2.14 or newer, which should have closed that gap. If a build fails on their side but not here, check against their version (swap in the tag they name):
 
 ```bash
 git fetch upstream --tags
-git worktree add ../house-sdk-check v0.2.0
+git worktree add ../house-sdk-check v0.2.15
 rm -rf ../house-sdk-check/tool && cp -R tool ../house-sdk-check/tool
 cp local.properties ../house-sdk-check/
 (cd ../house-sdk-check && ./gradlew :tool:assembleRelease -DlightSdk.toolOnly=true -DlightSdk.abiFilters=arm64-v8a)

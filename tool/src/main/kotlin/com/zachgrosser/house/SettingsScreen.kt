@@ -14,6 +14,7 @@ import androidx.lifecycle.viewModelScope
 import com.thelightphone.sdk.LightScreen
 import com.thelightphone.sdk.LightViewModel
 import com.thelightphone.sdk.SealedLightActivity
+import com.thelightphone.sdk.textentry.LightTextEditResult
 import com.thelightphone.sdk.ui.LightScrollView
 import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextVariant
@@ -151,13 +152,22 @@ class SettingsScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, Se
                     state = state,
                     onBack = { goBack() },
                     onEditAddress = {
-                        navigateTo(
-                            { TextEntryScreen(it, title = "Address", initialValue = state.address.orEmpty()) },
-                            viewModel::setAddress,
-                        )
+                        editText(
+                            title = "Address",
+                            text = state.address.orEmpty(),
+                            singleLine = true,
+                            autoCapitalize = false,
+                            submitLabel = "SAVE",
+                        ) { result ->
+                            if (result is LightTextEditResult.Submitted) viewModel.setAddress(result.text)
+                        }
                     },
                     onScanToken = { navigateTo({ ScanScreen(it) }, viewModel::setFromCode) },
-                    onTypeToken = { navigateTo({ TextEntryScreen(it, title = "Access token", initialValue = "") }, viewModel::setToken) },
+                    onTypeToken = {
+                        editText(title = "Access token", text = "", password = true, submitLabel = "SAVE") { result ->
+                            if (result is LightTextEditResult.Submitted) viewModel.setToken(result.text)
+                        }
+                    },
                     onCheck = viewModel::checkConnection,
                     onForget = viewModel::forget,
                     onAbout = viewModel::openAbout,
